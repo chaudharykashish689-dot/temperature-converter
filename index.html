@@ -1,0 +1,65 @@
+<!DOCTYPE HTML>
+<html lang="en-US">
+<head>
+	<meta charset="UTF-8">
+	<title>Temperature Converter</title>
+<style>
+	body{
+	font-family:Arial,sans-serif;
+	background-color:#f2f2f2;
+	}
+	.box{
+	width:300px;
+	margin:100px auto;
+	padding:20px;
+	background:white;
+	text-align:center;
+	border-radius:5px;
+	}
+	button{
+	margin-top:10px;
+	}
+	</style>
+	<script>
+	function convert(){
+		let temp = document.getElementById("temp").value;
+		let type = document.getElementById("type").value;
+		let result = document.getElementById("result");
+		
+		if(temp ===""){
+			result.innerText= "Please enter temperature";
+			return;
+		}
+		temp=Number(temp);
+		
+		if(type === "celsius"){
+		let f =(temp*9/5)+32;
+		result.innerText = temp + "C" + f.toFixed(2) + "f";	
+	}
+	else{
+	
+		let c =(temp-32)*5/9;
+		result.innerText = temp + "f =" + c.toFixed(2)+ "c";
+	}
+	}
+	
+	</script>
+</head>
+<body>
+			<div class="box">
+				<h1>Temperature Converter</h1>
+				
+				<input type="number" id="temp" placeholder="enter temperature">
+				<br><br>
+				<select id="type">
+					<option value="celsius">Celsius</option>
+					<option value="fahrenheit">fahrenheit</option>
+				</select>
+				<br><br>
+				<button onclick="convert()">Convert</button>
+				
+				<p id="result"></p>
+			</div>
+	
+</body>
+</html>
